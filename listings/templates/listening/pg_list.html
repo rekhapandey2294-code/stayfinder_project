@@ -1,0 +1,37 @@
+
+
+
+{% extends 'listings/base.html' %}
+
+{% block content %}
+
+<h1>Available PGs</h1>
+
+<table>
+    <tr>
+        <th>PG Name</th>
+        <th>Area</th>
+        <th>Monthly Rent</th>
+    </tr>
+
+    {% for pg in pgs %}
+    <tr>
+        <td>
+            <a href="{% url 'pg_detail' pg.id %}">
+                {{ pg.name }}
+            </a>
+        </td>
+
+        <td>{{ pg.area }}</td>
+
+        {% if pg.monthly_rent > 8000 %}
+            <td class="costly">₹{{ pg.monthly_rent }}</td>
+        {% else %}
+            <td>₹{{ pg.monthly_rent }}</td>
+        {% endif %}
+    </tr>
+    {% endfor %}
+
+</table>
+
+{% endblock %}
