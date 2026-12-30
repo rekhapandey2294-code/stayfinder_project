@@ -1,0 +1,25 @@
+{% extends 'listings/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<h1>{{ pg.name }}</h1>
+
+<p><strong>Area:</strong> {{ pg.area }}</p>
+<p>
+    <strong>Monthly Rent:</strong>
+    <span{% if pg.monthly_rent > 8000 %} class="costly"{% endif %}>₹{{ pg.monthly_rent }}</span>
+</p>
+
+<button type="button" id="yearlyBtn" data-rent="{{ pg.monthly_rent }}">
+    Calculate Yearly Rent
+</button>
+<p id="yearlyResult"></p>
+
+<p><a href="{% url 'pg_list' %}">&larr; Back to PG Listings</a></p>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'listings/js/rent.js' %}"></script>
+{% endblock %}
